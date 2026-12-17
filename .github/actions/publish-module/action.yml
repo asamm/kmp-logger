@@ -53,6 +53,7 @@ runs:
         if [ "${{ inputs.publish-ios }}" = "true" ]; then
           TASKS="$TASKS publishIosArm64PublicationToGitHubPackagesRepository"
           TASKS="$TASKS publishIosSimulatorArm64PublicationToGitHubPackagesRepository"
+          TASKS="$TASKS publishIosX64PublicationToGitHubPackagesRepository"
         fi
         if [ "${{ inputs.publish-js-maven }}" = "true" ]; then
           TASKS="$TASKS publishJsPublicationToGitHubPackagesRepository"
