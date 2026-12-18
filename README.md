@@ -3,7 +3,7 @@
 A small, dependency-free multiplatform logger for Kotlin/Multiplatform projects.
 Used across Asamm projects (Locus Map, Locus GIS, Locus API).
 
-**Targets:** Android · JVM · iOS (arm64 + simulator arm64) · JS (browser)
+**Targets:** Android · JVM · iOS (arm64 + simulator arm64 + x64) · JS (browser)
 
 **Package:** `com.asamm.kmp.logger`
 
@@ -23,7 +23,7 @@ dependencyResolutionManagement {
 ```kotlin
 // build.gradle.kts
 dependencies {
-    implementation("com.github.asamm:kmp-logger:0.9.1")
+    implementation("com.github.asamm:kmp-logger:1.0.4")
 }
 ```
 
@@ -51,14 +51,14 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("com.asamm.kmp:kmp-logger:0.9.1")
+    implementation("com.asamm.kmp:kmp-logger:1.0.4")
 }
 ```
 
 Kotlin/Multiplatform consumers resolve the correct platform variant automatically via Gradle
 module metadata. Android-only or JVM-only (non-KMP) consumers can also depend on a specific
-platform artifact directly: `com.asamm.kmp:kmp-logger-android:0.9.1`,
-`com.asamm.kmp:kmp-logger-jvm:0.9.1`, `com.asamm.kmp:kmp-logger-js:0.9.1`.
+platform artifact directly: `com.asamm.kmp:kmp-logger-android:1.0.4`,
+`com.asamm.kmp:kmp-logger-jvm:1.0.4`, `com.asamm.kmp:kmp-logger-js:1.0.4`.
 
 ## Usage
 
@@ -119,6 +119,22 @@ com.asamm.loggerV2  →  com.asamm.kmp.logger
 
 All DSL names (`logV`, `logD`, `logI`, `logW`, `logE`), `LogCategory`, `LogPriority`, and
 `ILogger` are preserved.
+
+## Releasing
+
+Every pushed `v*` tag publishes immediately (`.github/workflows/release.yml`), so tag only
+commits that are already on `main`.
+
+1. In the PR, bump `version` in `gradle/libs.versions.toml` and add a `CHANGELOG.md` entry.
+2. Merge the PR into `main`.
+3. Tag the merge commit on `main` and push the tag:
+   ```
+   git checkout main && git pull
+   git tag v1.2.3 && git push origin v1.2.3
+   ```
+
+Never tag a feature branch: a published version can't be overwritten, so a premature tag burns
+that version number.
 
 ## License
 

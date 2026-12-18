@@ -6,4 +6,8 @@ jdk:
 # status-check timeout, producing a flaky "Error building" result. iOS consumers should
 # resolve from GitHub Packages instead — see README.
 install:
-  - ./gradlew publishToMavenLocal -x :publishIosArm64PublicationToMavenLocal -x :publishIosSimulatorArm64PublicationToMavenLocal
+  - >-
+    ./gradlew publishToMavenLocal
+    -x :publishIosArm64PublicationToMavenLocal
+    -x :publishIosSimulatorArm64PublicationToMavenLocal
+    -x :publishIosX64PublicationToMavenLocal

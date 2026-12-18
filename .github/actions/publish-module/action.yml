@@ -17,7 +17,7 @@ inputs:
     required: false
     default: 'false'
   publish-ios:
-    description: 'Publish iOS Maven artifacts (iosArm64 + iosSimulatorArm64). Requires macOS runner.'
+    description: 'Publish iOS Maven artifacts (iosArm64 + iosSimulatorArm64 + iosX64). Requires macOS runner.'
     required: false
     default: 'false'
   publish-js-maven:
