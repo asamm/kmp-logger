@@ -36,6 +36,6 @@ jobs:
 
       - uses: ./.github/actions/setup-build
 
-      - name: Compile iosArm64 + test on iOS simulator
+      - name: Compile iosArm64 + iosX64, test on iOS simulator
         shell: bash
-        run: ./gradlew compileKotlinIosArm64 iosSimulatorArm64Test
+        run: ./gradlew compileKotlinIosArm64 compileKotlinIosX64 iosSimulatorArm64Test

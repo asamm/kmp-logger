@@ -17,7 +17,7 @@ inputs:
     required: false
     default: 'false'
   publish-ios:
-    description: 'Publish iOS Maven artifacts (iosArm64 + iosSimulatorArm64). Requires macOS runner.'
+    description: 'Publish iOS Maven artifacts (iosArm64 + iosSimulatorArm64 + iosX64). Requires macOS runner.'
     required: false
     default: 'false'
   publish-js-maven:
@@ -53,6 +53,7 @@ runs:
         if [ "${{ inputs.publish-ios }}" = "true" ]; then
           TASKS="$TASKS publishIosArm64PublicationToGitHubPackagesRepository"
           TASKS="$TASKS publishIosSimulatorArm64PublicationToGitHubPackagesRepository"
+          TASKS="$TASKS publishIosX64PublicationToGitHubPackagesRepository"
         fi
         if [ "${{ inputs.publish-js-maven }}" = "true" ]; then
           TASKS="$TASKS publishJsPublicationToGitHubPackagesRepository"

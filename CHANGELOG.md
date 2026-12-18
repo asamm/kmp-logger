@@ -3,7 +3,18 @@
 All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.0.4] - 2026-12-18
+
+### Added
+- `iosX64` target (Intel-Mac iOS simulator), published to GitHub Packages. Not on JitPack, like
+  the other iOS targets.
+
+## [1.0.3] - 2026-12-17
+
+Do not use. Tagged before the `iosX64` source-set fix: the `iosX64` artifact was never
+published. Superseded by 1.0.4.
+
+## [1.0.2] - 2026-11-13
 
 ### Fixed
 - iOS: `LoggerDefault` crashed with SIGSEGV on every call. `NSLog("%@", text)` passed a Kotlin

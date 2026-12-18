@@ -46,6 +46,7 @@ kotlin {
 
     iosArm64()
     iosSimulatorArm64()
+    iosX64()
 
     jvm()
 
@@ -70,11 +71,13 @@ kotlin {
         val iosMain by creating { dependsOn(nonJsMain) }
         val iosArm64Main by getting { dependsOn(iosMain) }
         val iosSimulatorArm64Main by getting { dependsOn(iosMain) }
+        val iosX64Main by getting { dependsOn(iosMain) }
 
         val nonJsTest by creating { dependsOn(commonTest) }
         val jvmTest by getting { dependsOn(nonJsTest) }
         val iosTest by creating { dependsOn(nonJsTest) }
         val iosSimulatorArm64Test by getting { dependsOn(iosTest) }
+        val iosX64Test by getting { dependsOn(iosTest) }
     }
 }
 
